@@ -1,0 +1,955 @@
+\documentclass[11pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{array}
+\usepackage{siunitx}
+\usepackage{enumitem}
+
+% Professional Title Page
+\title{\textbf{Design of Centrifugal Pump Impeller \\ Model 100-160}}
+\author{
+\textbf{Group 12} \\
+\vspace{0.4cm}
+Mohammad Ghorbanpour \quad () \\
+Armin Aghazadeh \quad \\
+\vspace{0.4cm}
+\textit{Under the Supervision of Dr. Ryasi} \\
+Faculty of Mechanical Engineering \\
+University of Tehran
+}
+\date{June 2026}
+
+\begin{document}
+
+\maketitle
+
+% Cover Image
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\textwidth]{cover_image}
+\caption{Centrifugal Pump Impeller Design Project}
+\end{figure}
+
+\chapter*{Abstract}
+This project presents the complete design of a centrifugal pump impeller for the Pumpiran Model \textbf{100-160} operating at \SI{1450}{rpm}. The design methodology includes manual theoretical calculations using both single-arc and double-arc blade design methods, as well as numerical design using CF Turbo software. All calculations are based on the pump's Best Efficiency Point (BEP) obtained from its characteristic curve.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{impeller_3d}
+\caption{3D Render of the Designed Impeller (Model 100-160)}
+\end{figure}
+
+\tableofcontents
+\listoffigures
+
+\chapter{Introduction}
+
+To design a pump impeller, it is first necessary to become familiar with pumps, their types, and their components. Therefore, this section covers these fundamental topics.
+
+\section{What is a Pump?}
+Generally, a pump is a device that takes mechanical energy from an external source (usually an electric motor) and transfers it to the fluid passing through it. As a result, the energy of the fluid increases after leaving the pump. In pumps, the change in fluid energy is always observed as a change in fluid pressure. 
+
+Pumps are used to transfer fluid to a certain height or to move it within a piping or hydraulic system to perform work, such as in hydraulic lifts. In simpler terms, a pump is a device that moves incompressible fluids from one point to another.
+
+\section{Key Performance Parameters and Measurement Units in Pumps}
+
+In the pump manufacturing industry, several key technical terms are essential. All measurements and units are expressed in standard technical form.
+
+\subsection{Flow Rate (Capacity)}
+The amount of fluid passing through a cross-section per unit of time is defined as flow rate, usually denoted by $Q$. Flow rate is primarily measured in volumetric units such as:
+\begin{itemize}
+    \item Cubic meters per hour (\si{m^3/h})
+    \item Liters per second (\si{L/s})
+    \item Liters per minute (\si{L/min})
+\end{itemize}
+
+It can also be expressed in mass units (e.g., kg/h). The flow rate is analogous to electric current in hydraulic-electrical system analogies, where hydraulic head corresponds to voltage.
+
+\subsection{Head (H)}
+Head refers to the height to which a pump can lift fluid under standard conditions. For centrifugal pumps, it is expressed in meters (\si{m}) or feet (\si{ft}). It represents the energy transferred to the fluid per unit weight and is independent of the fluid density.
+
+\subsection{Pressure}
+Pressure is the force applied per unit area (e.g., \si{bar}, \si{psi}, \si{kPa}, or \si{kg/cm^2}). The pressure exerted by the liquid is equal to the product of the pumping head and the specific weight of the fluid.
+
+\subsection{Head Loss}
+As fluid passes through pipes, filters, or valves, friction causes a reduction in pumping head, known as head loss. Higher flow velocities result in greater head losses.
+
+\subsection{Specific Gravity (Density) of Fluid}
+Specific gravity is the weight of the fluid per unit volume, usually measured in \si{kg/L} or \si{kg/dm^3}. While it affects power calculations, it does not influence the head or volumetric flow rate produced by the pump.
+
+\subsection{Power and Efficiency}
+\begin{itemize}
+    \item \textbf{Output (Hydraulic) Power}: Power transferred to the fluid, depending on flow rate, head, and fluid density.
+    \item \textbf{Input (Shaft) Power}: Power supplied by the motor to the pump.
+    \item \textbf{Efficiency ($\eta$)}: Ratio of output power to input power, typically expressed as a percentage. Higher efficiency means lower energy losses.
+\end{itemize}
+
+\section{Classification of Industrial Pumps}
+Pumps are classified based on function, internal structure, method of energy transfer, material, fluid type, and installation. The most common classification is based on the method of energy transfer to the fluid:
+
+\begin{itemize}
+    \item \textbf{Positive Displacement Pumps}
+    \item \textbf{Dynamic (Non-Positive Displacement) Pumps}
+\end{itemize}
+
+A complete classification diagram is usually presented in pump literature.
+
+\subsection{Differences Between Positive Displacement and Dynamic Pumps}
+\begin{enumerate}
+    \item Positive displacement pumps are suitable for low flow rates at high pressures and viscous liquids, while dynamic pumps are used for medium pressures and high flow rates.
+    \item In positive displacement pumps, energy is converted directly into pressure. In dynamic pumps, energy is first converted to velocity and then to pressure in the volute or diffuser.
+    \item Maximum pressure in positive displacement pumps is system-dependent, whereas in dynamic pumps it is limited (shut-off head at zero flow).
+    \item Energy delivery is intermittent in positive displacement pumps and continuous in dynamic pumps.
+\end{enumerate}
+
+\section{Centrifugal Pumps}
+Centrifugal pumps are the most widely used type of pump in industry (approximately 75\% of applications). They operate based on centrifugal force generated by a rotating impeller.
+
+The working principle: The rotating impeller pushes fluid from the center outward. Replacement fluid is drawn into the center due to pressure difference. The fluid gains both kinetic and pressure energy before exiting through the discharge nozzle.
+
+Centrifugal pumps can be classified in several ways:
+
+\subsection{Classification by Casing}
+\begin{itemize}
+    \item \textbf{Volute Casing}: Spiral-shaped casing where the cross-section increases to convert velocity to pressure.
+    \item \textbf{Diffuser Casing}: Contains fixed guide vanes (diffusers) around the impeller.
+\end{itemize}
+
+\subsection{Classification by Impeller Type}
+\begin{itemize}
+    \item \textbf{Open Impeller}: Used for fluids with solids (e.g., sludge).
+    \item \textbf{Semi-Open Impeller}: Suitable for viscous fluids.
+    \item \textbf{Closed Impeller}: Highest efficiency for clean, low-viscosity liquids.
+\end{itemize}
+
+\subsection{Classification by Flow Direction}
+\begin{itemize}
+    \item Radial Flow: High head, low flow.
+    \item Axial Flow: High flow, low head.
+    \item Mixed Flow: Medium head and flow.
+\end{itemize}
+
+\subsection{Other Classifications}
+\begin{itemize}
+    \item Single-suction vs. Double-suction
+    \item Single-stage vs. Multi-stage
+    \item Horizontal vs. Vertical shaft orientation
+\end{itemize}
+
+\section{Advantages and Disadvantages of Centrifugal Pumps}
+
+\textbf{Advantages:}
+\begin{itemize}[leftmargin=*]
+    \item Simple and robust design
+    \item Reasonable cost and low maintenance
+    \item Compact size and wide availability
+    \item Uniform (non-pulsating) flow
+    \item Can operate at high speeds and connect directly to electric motors
+    \item Impeller trimming allows performance adjustment
+\end{itemize}
+
+\textbf{Disadvantages:}
+\begin{itemize}[leftmargin=*]
+    \item Limited ability to produce very high pressure and flow simultaneously
+    \item Poor performance with high-viscosity fluids
+    \item Susceptible to cavitation if NPSH is insufficient
+    \item Require proper sealing (mechanical seal or packing)
+    \item Multi-stage designs become expensive for very high pressures
+\end{itemize}
+
+This foundational knowledge is essential for the subsequent theoretical calculations and impeller design process.
+
+\section{Impeller Hydraulic Design and Calculations}
+\subsection{Design Assumptions}
+Before performing the theoretical calculations, the following assumptions and design choices were made based on standard centrifugal pump design practices, recommendations from the course, and values commonly used in the referenced project report:
+
+\begin{itemize}
+    \item The design is carried out at the \textbf{Best Efficiency Point (BEP)}.
+    \item Fluid is water at standard conditions: $\rho = \SI{997}{kg/m^3}$.
+    \item Head coefficient: $\psi = 0.38$ (selected from $\phi$-$\psi$ diagram corresponding to $\Omega_s \approx 1.303$).
+    \item Meridional flow coefficient at outlet: $\phi = 0.20$.
+    \item Slip factor: $\mu = 0.73$.
+    \item Outlet blade angle: $\beta_2' = \SI{22.5}{\degree}$ (typical value for good efficiency and manufacturability).
+    \item Inlet radius ratio: $R_1 / R_2 = 0.70$.
+    \item Inlet meridional velocity coefficient: $K_{m1} = 0.23$.
+    \item Number of blades: $z = 6$.
+    \item Blade thickness: $e = \SI{3}{mm}$ (constant for preliminary design).
+    \item Leakage loss: 5\% (i.e., $Q'' = 1.05 Q$).
+    \item Inlet blade angle adopted: $\beta_1' = \SI{25}{\degree}$.
+    \item Inlet eye velocity: $C_0 = 0.9 \times C_{m1}$.
+    \item Blade wrap angle (for later 3D design): \SI{115}{\degree}.
+    \item Hydraulic efficiency for power calculation: $\eta = 81.0\%$ (as per BEP data).
+\end{itemize}
+
+These assumptions are consistent with classical centrifugal pump design methods (e.g., Stepanoff, Anderson) and the manual design approaches taught in the course.
+
+\subsection{Theoretical Design Calculations}
+The design is performed at the Best Efficiency Point (BEP) with the following input data:
+\begin{table}[H]
+\centering
+\begin{tabular}{ccc}
+\toprule
+$\eta$ (\%) & $H$ (\si{m}) & $Q$ (\si{m^3/h}) \\
+\midrule
+81.0 & 6.6 & 138 \\
+\bottomrule
+\end{tabular}
+\caption{Performance Data at Best Efficiency Point (BEP)}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{CharacteristicCurve.png}
+\caption{Characteristic Curve of Pumpiran Model 100-160}
+\end{figure}
+
+\subsubsection{Step 1: Specific Speed and Outlet Diameter}
+First, the volumetric flow rate is converted to standard SI units:
+\[
+Q = \frac{Q_{\text{m}^3/\text{h}}}{3600}
+= \frac{138}{3600}
+= \SI{0.03833}{m^3/s}
+\]
+The angular velocity is calculated as:
+\[
+\omega = \frac{2\pi N}{60}
+= \frac{2\pi \times 1450}{60}
+= \SI{151.84}{rad/s}
+\]
+The metric specific speed and dimensionless specific speed are evaluated as:
+\[
+N_s = \frac{N\sqrt{Q}}{H^{0.75}}
+= 68.944
+\]
+\[
+\Omega_s = \frac{N_s}{52.9}
+\approx 1.303
+\]
+Using the $\phi$-$\psi$ diagram corresponding to this specific speed, the following design coefficients are selected:
+\begin{itemize}
+\item Head coefficient: $\psi = 0.38$
+\item Meridional flow coefficient: $\phi = 0.20$
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Phi_psi.jpg}
+\caption{$\phi$-$\psi$ Diagram for Coefficient Selection}
+\end{figure}
+
+The outlet peripheral velocity is found from the head coefficient:
+\[
+U_2 = \sqrt{\frac{gH}{\psi}}
+= \sqrt{\frac{9.81\times6.6}{0.38}}
+= \SI{13.053}{m/s}
+\]
+The resulting outlet radius and outer diameter are:
+\[
+R_2 = \frac{U_2}{\omega}
+= \SI{0.085964}{m}
+\quad (\SI{85.96}{mm})
+\]
+\[
+D_2 = 2R_2
+= \SI{0.171929}{m}
+\quad (\SI{171.93}{mm})
+\]
+
+\subsubsection{Step 2: Outlet Velocity Triangle}
+The structural (blade metal) outlet angle is selected as:
+\[
+\beta_2' = \SI{22.5}{\degree}
+\]
+The outlet meridional velocity component is:
+\[
+C_{m2} = \phi U_2
+= 0.20\times13.053
+= \SI{2.611}{m/s}
+\]
+The ideal tangential velocity assuming an infinite number of blades
+($C_{u2\infty}$) is:
+\[
+C_{u2\infty} = U_2-\frac{C_{m2}}{\tan\beta_2'}
+= 13.053-\frac{2.611}{\tan 22.5^\circ}
+= \SI{6.751}{m/s}
+\]
+Accounting for the real-fluid slip effect using the slip factor
+$\mu=0.73$, the actual tangential velocity component is:
+\[
+C_{u2} = \mu C_{u2\infty}
+= 0.73\times6.751
+= \SI{4.928}{m/s}
+\]
+The total absolute fluid velocity exiting the impeller is:
+\[
+C_2 = \sqrt{C_{m2}^2+C_{u2}^2}
+= \SI{5.577}{m/s}
+\]
+The corresponding real flow angles are:
+\[
+\alpha_2 = \tan^{-1}\left(\frac{C_{m2}}{C_{u2}}\right)
+\approx \SI{27.90}{\degree}
+\]
+and
+\[
+\beta_{2,\mathrm{flow}} = \tan^{-1}\left(\frac{C_{m2}}{U_2-C_{u2}}\right)
+\approx \SI{17.81}{\degree}
+\]
+Note the distinction between the blade metal angle $\beta_2'=22.5^\circ$ (the physical blade orientation, used for blockage calculations) and the actual relative-flow angle $\beta_{2,\mathrm{flow}}=17.81^\circ$ (the fluid's real exit direction, reduced from the blade angle by slip).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{velocity_triangle}
+\caption{Outlet Velocity Triangle}
+\end{figure}
+
+\subsubsection{Step 3: Outlet Width}
+With $z=6$ blades, a blade thickness of $e=\SI{3}{mm}$, and accounting for a 5\% internal leakage loss,
+\[
+Q'' = 1.05Q
+= 1.05\times138
+= \SI{144.9}{m^3/h}
+\]
+or
+\[
+Q'' = \frac{144.9}{3600}
+= \SI{0.04025}{m^3/s}
+\]
+The outlet flow restriction blockage factor is calculated using the
+\textbf{blade metal angle} $\beta_2'$, since the blocked circumferential width depends on the physical blade orientation rather than the post-slip fluid angle:
+\[
+K_2 = 1-\frac{ze}{2\pi R_2\sin\beta_2'}
+\]
+\[
+K_2 = 1-\frac{6\times0.003}{2\pi\times0.085964\times\sin 22.5^\circ}
+\approx 0.913
+\]
+Therefore, the outlet passage blade width is:
+\[
+b_2 = \frac{Q''}{2\pi R_2 K_2 C_{m2}}
+\]
+\[
+b_2 = \frac{0.04025}{2\pi(0.085964)(0.913)(2.611)}
+= \SI{0.03126}{m}
+\]
+Thus,
+\[
+\boxed{b_2\approx\SI{31.26}{mm}}
+\]
+
+\subsubsection{Step 4: Inlet Geometry}
+The inner inlet dimensions are calculated based on the defined structural radius ratio:
+\[
+R_1=0.70R_2
+= 0.70\times0.085964
+= \SI{0.06018}{m}
+\]
+or
+\[
+\boxed{R_1=\SI{60.18}{mm}}
+\]
+The corresponding inlet peripheral velocity is:
+\[
+U_1=R_1\omega
+= 0.06018\times151.84
+= \SI{9.135}{m/s}
+\]
+The inlet meridional velocity is calculated from:
+\[
+C_{m1} = K_{m1}\sqrt{2gH}
+\]
+with $K_{m1}=0.23$:
+\[
+C_{m1} = 0.23\sqrt{2\times9.81\times6.6}
+= \SI{2.617}{m/s}
+\]
+The actual inlet relative-flow angle is therefore:
+\[
+\beta_{1,\mathrm{flow}} = \tan^{-1}\left(\frac{C_{m1}}{U_1}\right)
+\approx \SI{16.02}{\degree}
+\]
+The adopted structural (blade metal) inlet angle, including an incidence allowance, is:
+\[
+\beta_1' = \SI{25}{\degree}
+\]
+The corresponding inlet blockage factor, computed from the blade metal angle, is:
+\[
+K_1 = 1-\frac{ze}{2\pi R_1\sin\beta_1'}
+\]
+\[
+K_1 = 1-\frac{6\times0.003}{2\pi\times0.06018\times\sin 25^\circ}
+\approx 0.887
+\]
+The structural inlet passage width is then:
+\[
+b_1 = \frac{Q''}{2\pi R_1 K_1 C_{m1}}
+\]
+\[
+b_1 = \frac{0.04025}{2\pi(0.06018)(0.887)(2.617)}
+= \SI{0.04585}{m}
+\]
+Thus,
+\[
+\boxed{b_1=\SI{45.85}{mm}}
+\]
+The entry velocity at the impeller eye is:
+\[
+C_0=0.9C_{m1}
+= 0.9\times2.617
+= \SI{2.355}{m/s}
+\]
+The total intake eye diameter is then:
+\[
+D_0 = \sqrt{\frac{4Q}{\pi C_0}}
+\]
+\[
+D_0 = \sqrt{\frac{4(0.03833)}{\pi(2.355)}}
+= \SI{0.14396}{m}
+\]
+Therefore,
+\[
+\boxed{D_0=\SI{143.96}{mm}}
+\]
+
+\subsubsection{Step 5: Power and Torque Calculations}
+The hydraulic power required by the pump is:
+\[
+P_h = \rho gQH
+\]
+Using $\rho=\SI{997}{kg/m^3}$, consistent with the design assumptions:
+\[
+P_h = 997\times9.81\times0.03833\times6.6
+= \SI{2.474}{kW}
+\]
+Therefore, the hydraulic power is:
+\[
+\boxed{P_h=\SI{2.474}{kW}}
+\]
+Considering the pump efficiency of $\eta=0.81$, the required shaft power is:
+\[
+P_s = \frac{P_h}{\eta}
+= \frac{2.474}{0.81}
+= \SI{3.055}{kW}
+\]
+Hence,
+\[
+\boxed{P_s=\SI{3.055}{kW}}
+\]
+The nominal shaft driving torque is:
+\[
+T = \frac{P_s}{\omega}
+\]
+\[
+T = \frac{3055.1}{151.84}
+= \SI{20.12}{N.m}
+\]
+Thus,
+\[
+\boxed{T=\SI{20.12}{N.m}}
+\]
+
+\subsubsection{Summary of Main Design Parameters}
+\begin{table}[H]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Parameter & Value & Unit \\
+\midrule
+Flow Rate $Q$ & 138 & \si{m^3/h} \\
+Head $H$ & 6.6 & m \\
+Efficiency $\eta$ & 81.0 & \% \\
+Rotational Speed $N$ & 1450 & rpm \\
+Specific Speed $\Omega_s$ & 1.303 & -- \\
+Head Coefficient $\psi$ & 0.38 & -- \\
+Flow Coefficient $\phi$ & 0.20 & -- \\
+Outlet Diameter $D_2$ & 171.93 & mm \\
+Outlet Blade Angle $\beta_2'$ & 22.5 & $^\circ$ \\
+Slip Factor $\mu$ & 0.73 & -- \\
+Outlet Width $b_2$ & 31.26 & mm \\
+Inlet Radius $R_1$ & 60.18 & mm \\
+Inlet Blade Angle $\beta_1'$ & 25 & $^\circ$ \\
+Inlet Width $b_1$ & 45.85 & mm \\
+Eye Diameter $D_0$ & 143.96 & mm \\
+Number of Blades $z$ & 6 & -- \\
+Wrap Angle & 115 & $^\circ$ \\
+Hydraulic Power $P_h$ & 2.474 & kW \\
+Shaft Power $P_s$ & 3.055 & kW \\
+Torque $T$ & 20.12 & N.m \\
+\bottomrule
+\end{tabular}
+\caption{Key Geometric and Performance Parameters of the Designed Impeller}
+\end{table}
+\chapter{Manual Blade Design}
+\section{Single Arc Method}
+Detailed geometric construction using circular arcs with updated radii $R_1 = \SI{97.2}{mm}$ and $R_2 = \SI{156.8}{mm}$.
+
+\section{Double Arc Method}
+The following section details the construction procedure for the cam profile using the two-arc method, commonly employed in pump designs.
+ 
+\subsection{Step 1: Initial Construction}
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{Step1.png}
+\caption{Step 1: Base circles and calculation of $\delta$}
+\end{figure}
+ 
+In this design method, two circles with radii $R_1$ and $R_2$ are drawn first. The smaller circle is divided into 6 equal parts and these points are labeled with letter $A$. Another circle with diameter $\delta$ is drawn. The value of $\delta$ is calculated as follows:
+ 
+\[
+\delta = D_1 \sin \beta_1 \quad , \quad \beta_1 = 25\textdegree \quad , \quad R_1 = 53.30 \, \text{mm}
+\]
+ 
+\[
+\delta = 53.30 \times 2 \times \sin(25\textdegree) = 45.05 \, \text{mm}
+\]
+ 
+\newpage
+ 
+\subsection{Step 2: Construction of Follower Contact Points}
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{Step2.png}
+\caption{Step 2: Locating points $E_1$ to $E_6$ and constructing arc from $F_2$}
+\end{figure}
+ 
+Points $A_1$ to $A_6$ on the smaller circle are used to locate corresponding points $E_1$ to $E_6$ on the follower circle. An arc is drawn from center $F_2$ with radius $A_1E_1$ until it intersects the extension of line $A_2E_2$. The length $A_1E_1$ is:
+ 
+\[
+|A_1E_1| = 25.7 \, \text{mm}
+\]
+ 
+\newpage
+ 
+\subsection{Step 3: Intermediate Construction --- Radius of Curvature Calculation}
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{Step3.png}
+\caption{Step 3: Calculation of radius of curvature $\rho$}
+\end{figure}
+ 
+The radius of curvature $\rho$ is calculated using the following relation:
+ 
+\[
+\rho = \frac{1}{2} \times \frac{R_2^2 - R_F^2}{R_2 \cos \beta_2 - R_F \cos \beta_F}
+\]
+ 
+Given the design parameters:
+ 
+\[
+R_2 = 67.17 \, \text{mm} \quad , \quad R_F = 36.5 \, \text{mm} \quad , \quad \beta_F = 3.5\textdegree \quad , \quad \beta_2 = 22.5\textdegree
+\]
+ 
+Substituting these values:
+ 
+\[
+\rho = \frac{1}{2} \times \frac{67.17^2 - 36.5^2}{67.17 \times \cos 22.5\textdegree - 36.5 \times \cos 3.5\textdegree} = 62.04 \, \text{mm}
+\]
+ 
+\newpage
+ 
+\subsection{Step 4: Constructing the Cam Profile Arc}
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{Step4.png}
+\caption{Step 4: Drawing the arc with center $G$ and radius $\rho$}
+\end{figure}
+ 
+Extend line $F_2E_1$ to point $G$. Using center $G$ and radius $\rho$, draw an arc that intersects the larger circle to complete the cam profile segment.
+ 
+\newpage
+ 
+\subsection{Step 5: Verification of Construction}
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{Step5.png}
+\caption{Step 5: Verification by drawing lines from $O$ and $G$}
+\end{figure}
+ 
+To verify the constructed shape, draw lines from the intersection point on the large circle to centers $O$ and $G$. The angle should equal $\beta_2$.
+ 
+\newpage
+ 
+\subsection{Step 6: Angle Verification}
+ 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\textwidth]{Step6.png}
+\caption{Step 6: Final angle check confirming $\beta_2$}
+\end{figure}
+ 
+Measurement of the constructed angle confirms it is equal to $\beta_2 = 22.5\textdegree$.
+ 
+\newpage
+\chapter{Design and Simulation in CFturbo}
+
+Following the theoretical hydraulic design presented in the previous chapter, the impeller geometry was developed using \textbf{CFturbo}, a specialized turbomachinery design software. The objective of this stage was to convert the calculated hydraulic parameters into a three-dimensional impeller model suitable for further CFD analysis and performance evaluation.
+
+The design process in CFturbo follows a structured workflow beginning with the machine configuration and operating conditions, followed by the definition of the main dimensions, meridional geometry, blade parameters, blade mean lines, and finally the generation of the complete three-dimensional impeller model.
+
+The design inputs used in CFturbo were obtained from the MATLAB calculations described previously. In particular, the flow rate, head, rotational speed, specific speed, impeller diameters, blade angles, and blade widths served as the primary design parameters.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Initial Settings}
+
+The first step in CFturbo is the definition of the machine type and operating conditions. In this project, the machine was defined as a single-stage radial centrifugal pump operating with water as the working fluid. The design flow rate, head, and rotational speed were specified according to the selected Best Efficiency Point (BEP).
+
+These operating conditions establish the basis for all subsequent hydraulic and geometric calculations performed by the software.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Globalsettings.png}
+\caption{Global settings and machine configuration in CFturbo.}
+\end{figure}
+
+The software automatically evaluates the corresponding operating regime and provides recommended design ranges based on empirical turbomachinery databases. This initial configuration ensures that the generated geometry is consistent with the intended hydraulic performance.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Main Dimensions}
+
+The main dimensions of the impeller were determined using the theoretical design calculations and the dimensionless design parameters selected from the $\phi-\psi$ diagram.
+
+The flow coefficient and head coefficient selected in the preliminary design stage were used to estimate the outlet diameter, inlet diameter, blade widths, and hub dimensions. CFturbo provides a dedicated design module that assists the user in refining these parameters while maintaining consistency with established pump design guidelines.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{maindimmensionssetuprevised.png}
+\caption{Main dimensions setup tab.}
+\end{figure}
+
+The setup tab contains the fundamental hydraulic parameters and allows the designer to define the general sizing strategy of the impeller.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{maindimmensionsparameter.png}
+\caption{Main dimensions parameter tab.}
+\end{figure}
+
+The parameter tab provides detailed geometric quantities including diameter ratios, blade widths, and characteristic dimensionless coefficients used during the design process.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{specificdiameterspecificspeeddiagram.png}
+\caption{Specific diameter versus specific speed diagram.}
+\end{figure}
+
+The specific diameter versus specific speed diagram serves as an important validation tool. The design point should lie within the recommended region corresponding to efficient radial-flow centrifugal pumps. The selected design point falls within the acceptable operating range, indicating that the chosen dimensions are appropriate for the required hydraulic duty.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{maindimmensionsdimmensions.png}
+\caption{Final impeller dimensions generated by CFturbo.}
+\end{figure}
+
+The final dimensions generated by CFturbo show good agreement with the values obtained from the MATLAB calculations. This consistency confirms the validity of the preliminary theoretical design.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Meridional Contour}
+
+The meridional contour defines the flow passage geometry through the impeller and plays a critical role in determining the flow acceleration and pressure distribution.
+
+A properly designed meridional contour minimizes flow separation, reduces hydraulic losses, and promotes a smooth transition of fluid from the impeller eye to the outlet.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Meridionalcontourrevised.png}
+\caption{Meridional contour design.}
+\end{figure}
+
+The contour was generated using the calculated inlet and outlet diameters together with the blade width distribution. Particular attention was given to maintaining smooth curvature throughout the flow path.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{meridian.png}
+\caption{Meridional flow path.}
+\end{figure}
+
+The resulting meridional flow channel provides a gradual increase in radius from inlet to outlet while preserving acceptable flow velocities and minimizing adverse pressure gradients.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Blade Properties}
+
+The blade geometry largely determines the energy transfer from the rotating impeller to the fluid. Blade inlet and outlet angles were selected according to the velocity-triangle calculations performed in MATLAB.
+
+The blade number was fixed at six, providing a suitable compromise between slip losses and friction losses.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{bladeproperties.png}
+\caption{Blade properties setup.}
+\end{figure}
+
+The blade properties interface allows specification of blade count, thickness, angle distribution, and other geometric characteristics.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{bladepropertiesbladeangles.png}
+\caption{Blade angle distribution.}
+\end{figure}
+
+The blade angle distribution was adjusted to ensure smooth flow guidance through the impeller passages while maintaining the desired outlet velocity triangle.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Blade Mean Lines}
+
+The blade mean line defines the central reference curve from which the blade surfaces are generated. Proper design of the mean line is essential for achieving favorable flow behavior and minimizing secondary flow effects.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{Blademeanlines.png}
+\caption{Blade mean lines and wrap angle definition.}
+\end{figure}
+
+The blade wrap angle was selected to provide sufficient flow guidance while avoiding excessive blade curvature. A wrap angle of approximately $115^\circ$ was adopted based on preliminary design recommendations and successful industrial pump designs.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{bladeprofile.png}
+\caption{Blade profile geometry.}
+\end{figure}
+
+The blade profile generated by CFturbo exhibits a smooth variation in curvature, which helps reduce hydraulic losses and improve efficiency.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Blade Edges}
+
+The geometry of the leading and trailing edges strongly influences inlet losses and flow incidence.
+
+Special attention was therefore given to the optimization of the leading-edge shape to reduce local flow separation and improve fluid entry into the blade passages.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{leadingedgerevised.png}
+\caption{Leading-edge optimization.}
+\end{figure}
+
+The resulting leading-edge geometry provides a smooth transition for the incoming flow and contributes to improved hydraulic performance.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Final Three-Dimensional Model}
+
+After completing the hydraulic and geometric design stages, CFturbo automatically generated the complete three-dimensional impeller model.
+
+The resulting geometry incorporates all previously defined design parameters, including diameters, blade widths, blade angles, blade thicknesses, and wrap angles.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{isometricview.png}
+\caption{Isometric view of the final impeller model.}
+\end{figure}
+
+The isometric view provides a comprehensive representation of the final impeller geometry and illustrates the overall blade curvature and flow passage configuration.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{frontview.png}
+\caption{Front view of the impeller.}
+\end{figure}
+
+The front view clearly shows the six-blade configuration and the distribution of blade spacing around the circumference.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{sideview.png}
+\caption{Side view of the impeller.}
+\end{figure}
+
+The side view highlights the meridional shape and blade extension from the impeller eye to the outlet radius.
+
+The completed geometry serves as the basis for the CFD simulations presented in the following chapter. Through numerical analysis, the hydraulic performance of the designed impeller can be evaluated and compared with the theoretical predictions obtained from MATLAB calculations.
+\chapter{Conclusion}
+The impeller for the Pumpiran 100-160 pump was successfully designed using both analytical and numerical methods. All major hydraulic and geometric parameters were determined consistently.
+\section{CFX Introduction}
+ 
+The numerical simulation of the flow inside a centrifugal pump impeller was carried out using ANSYS CFX. The turbulence closure adopted for this simulation is the Shear Stress Transport (SST) model, which is a suitable option for a wide range of internal fluid flows. The core of this model consists of two transport equations, one for the turbulent kinetic energy $k$ and one for the specific dissipation rate $\omega$:
+ The model used in this simulation is the shear stress transport model. This model for fluid flows can be a suitable option. Based on it, the solution of the two equations below is performed:
+
+\begin{align}
+\frac{\partial(\rho k)}{\partial t} + \frac{\partial(\rho u_j k)}{\partial x_j}
+&= P - \beta^*\rho\omega k
++ \frac{\partial}{\partial x_j}\left[\left(\mu + \sigma_k\mu_t\right)\frac{\partial k}{\partial x_j}\right]
+\end{align}
+
+\begin{align}
+\frac{\partial(\rho\omega)}{\partial t} + \frac{\partial(\rho u_j\omega)}{\partial x_j}
+&= \frac{\gamma}{\nu_t}P - \beta\rho\omega^2
++ \frac{\partial}{\partial x_j}\left[\left(\mu + \sigma_\omega\mu_t\right)\frac{\partial\omega}{\partial x_j}\right]
++ 2(1-F_1)\frac{\rho\sigma_{\omega2}}{\omega}\frac{\partial k}{\partial x_j}\frac{\partial\omega}{\partial x_j}
+\end{align}
+
+The Shear Stress Transport (SST) model, assuming that turbulent flow near walls and in regions far from the wall behaves differently, is a combination of the \(k\)-\(\varepsilon\) and \(k\)-\(\omega\) models and provides higher accuracy in predicting shear stresses and flow separation. This model is based on the Reynolds-Averaged Navier--Stokes (RANS) equations and, by limiting the turbulent shear stresses, produces more realistic results near surfaces. Due to its high capability in simulating complex flows, separated flows, and swirling flows, this model is very popular in turbomachines; where high accuracy in predicting the boundary layer and near-wall flow behavior is essential for improving efficiency and reducing vibration. Moreover, the SST model, by maintaining a balance between accuracy and computational cost, is considered a suitable option for industrial applications.
+
+After the settings related to the solver, the simulation is performed for the configured settings. We start by selecting Solution and running this run. After some time, the simulation finishes and we can observe and examine its results from the Results section.
+ 
+\section{Simulation Workflow}
+ 
+To simulate the pump impeller in ANSYS CFX, the overall process was first defined using ANSYS Workbench. The workflow used in this study is as follows:
+ 
+\begin{enumerate}
+\item CFturbo is opened first, and within the project settings the ANSYS Workbench interface is selected.
+\item After specifying all of the pump parameters, the geometry is exported to the CFX workspace. This is performed by choosing ANSYS SpaceClaim as the output format. The CFturbo project is then closed and saved.
+\item This produces an output geometry compatible with SpaceClaim. Using the available options, a meshing stage is created on top of this geometry.
+\item The mesh is then edited and generated. A CFX stage is subsequently added downstream of the meshing stage, and the CFX simulation setup is carried out.
+\end{enumerate}
+ 
+\section{Geometry and Mesh}
+ 
+The impeller geometry, generated in CFturbo and transferred through SpaceClaim, is shown in Fig.~\ref{fig:cad}. The computational mesh used for the simulation is shown in Figs.~\ref{fig:mesh1} and \ref{fig:mesh2}. A mesh sizing feature was applied with an element size of 1~mm for the impeller components, and the mesh was generated using this setting.
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{3d.png}
+\caption{CAD model of the impeller (SolidWorks view).}
+\label{fig:cad}
+\end{figure}
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{Meshing.png}\hfill
+\includegraphics[width=0.48\textwidth]{Meshing2.png}
+\caption{Generated computational mesh of the impeller passage, element size 1~mm.}
+\label{fig:mesh1}
+\label{fig:mesh2}
+\end{figure}
+ 
+\section{CFX Setup}
+ 
+After meshing, a CFX analysis stage was added to the workflow, and the simulation was set up in CFX-Pre. Three boundary regions were defined: \textit{inlet}, \textit{outlet}, and \textit{rotation}, each with its own boundary condition.
+ 
+\subsection{Inlet Boundary Condition}
+ 
+The inlet total pressure was set to 70~kPa. Since the inlet is located upstream of the rotating region, its reference frame is Stationary.
+ 
+\subsection{Outlet Boundary Condition}
+ 
+The outlet reference frame is also set to Stationary. Since the objective is to determine the head of the pump at the Best Efficiency Point (BEP), the outlet boundary condition is prescribed as a mass flow rate corresponding to a volumetric flow rate of $Q = 285\ \text{m}^3/\text{h}$. This flow rate is converted to a mass flow rate as follows:
+ 
+\begin{equation}
+\dot{m} = Q \cdot \rho = 138\ \frac{\text{m}^3}{\text{h}} \times \frac{1\ \text{hr}}{3600\ \text{s}} \times 997\ \frac{\text{kg}}{\text{m}^3} = 38.22\ \frac{\text{kg}}{\text{s}}
+\end{equation}
+ 
+This mass flow rate was entered as the outlet boundary condition, as shown in Fig.~\ref{fig:bc}, and was subsequently confirmed with the CFX-Post \texttt{massFlow} expression evaluator, which returned a converged value of 78.9191~kg/s (Fig.~\ref{fig:massflow}).
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{Boundary_settings.png}
+\caption{Outlet boundary condition, prescribed as a mass flow rate of 38.22~kg/s.}
+\label{fig:bc}
+\end{figure}
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{massflow.png}
+\caption{Mass flow rate evaluated in CFX-Post, confirming the target value of 78.9191~kg/s.}
+\label{fig:massflow}
+\end{figure}
+ 
+\subsection{Rotating Domain}
+ 
+The remaining surfaces of the impeller (blades, hub, and shroud) belong to the rotating frame and were defined as no-slip walls. The default fluid domain was set up as shown in Figs.~\ref{fig:domain1} and \ref{fig:domain2}: the working fluid is water, modelled as a continuous fluid, with a reference pressure of 0~atm. The domain motion was defined as Rotating, with an angular velocity of $-1450$~rev/min about the global $Z$-axis; the sign follows the positive-$Z$ coordinate convention adopted for the model, and corresponds to an impeller rotational speed of 1450~rpm. Heat transfer was modelled as isothermal at 25~$^{\circ}$C, buoyancy was neglected, and turbulence was modelled using the Shear Stress Transport option, which, as discussed above, offers a suitable level of accuracy for pump applications.
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\textwidth]{defaultdomainsetting.png}\hfill
+\includegraphics[width=0.42\textwidth]{defaultdomainsetting2.png}
+\caption{Default domain settings: rotating fluid domain at $-1450$~rev/min (left) and fluid model settings with the Shear Stress Transport turbulence option (right).}
+\label{fig:domain1}
+\label{fig:domain2}
+\end{figure}
+ 
+\section{Solver Settings}
+ 
+The solver control settings were configured to reach a converged solution with adequate accuracy within a reasonable computation time (Fig.~\ref{fig:solvercontrol}). A High-Resolution advection scheme and High-Resolution turbulence numerics were used. The convergence criterion was based on the RMS residual type with a target of $1\times10^{-4}$, together with a conservation target of 0.01, and the run was allowed up to 100 iterations with an automatic fluid timescale (conservative length scale option, timescale factor 1.0).
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.45\textwidth]{solvercontrol.png}
+\caption{Solver control settings used in CFX-Pre.}
+\label{fig:solvercontrol}
+\end{figure}
+ 
+The simulation was then executed from the CFX-Solver Manager, as shown in Fig.~\ref{fig:solvermanager}, using a serial run in direct-start submission mode.
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{solvermanager.png}
+\caption{CFX-Solver Manager: Define Run dialog used to start the simulation.}
+\label{fig:solvermanager}
+\end{figure}
+ 
+The convergence history of the turbulence quantities is presented in Fig.~\ref{fig:residuals}. Both the RMS residuals of the turbulent kinetic energy ($k$) and the turbulence frequency ($\omega$) drop rapidly within the first 10--15 iterations and then stabilise below the target value of $1\times10^{-3}$, indicating a well-converged solution.
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{turbolance.png}
+\caption{Convergence history (RMS residuals) of the turbulence quantities $k$ and $\omega$.}
+\label{fig:residuals}
+\end{figure}
+ 
+\section{Results}
+ 
+Once the simulation had fully converged, the results were post-processed in CFX-Post to extract the quantities of interest. The static pressure at the inlet was found to be $P_{in} = 62842.9$~Pa, while the static pressure at the outlet was found to be $P_{out} = 314.56$~kPa. These results are visualised through a volume rendering of the pressure field in Fig.~\ref{fig:pressure}.
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{pressureVolumerendering.png}
+\caption{Volume rendering of the static pressure field inside the impeller passage.}
+\label{fig:pressure}
+\end{figure}
+ 
+Using these values, the head developed by the impeller at the prescribed flow rate can be computed as:
+ 
+\begin{equation}
+h = \frac{P_{out} - P_{in}}{g \cdot \rho} = \frac{314560 - 62842.9}{9810} = 25.66\ \text{m}
+\end{equation}
+ 
+Streamlines were generated starting from the inlet boundary, using 1000 equally spaced seed points and the conservative velocity field in the stationary frame (Fig.~\ref{fig:sldetails}). The resulting streamlines, coloured by velocity magnitude, are shown together with the velocity vector field in Figs.~\ref{fig:streamline} and \ref{fig:vectors}. The flow is seen to accelerate smoothly from the eye of the impeller towards the blade tip, following the curvature of the blade passages, which indicates a well-guided flow without significant separation.
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{detailsofsl1.png}
+\caption{Streamline definition settings used in CFX-Post.}
+\label{fig:sldetails}
+\end{figure}
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{streamlinecontour.png}
+\caption{Streamlines coloured by velocity magnitude (Velocity in Stationary Frame), traced from the inlet.}
+\label{fig:streamline}
+\end{figure}
+ 
+The velocity vector field over the impeller passage, shown in Fig.~\ref{fig:vectors}, confirms this behaviour: the vectors are aligned with the blade curvature throughout the passage, with the flow accelerating from the inlet eye towards the periphery of the impeller, consistent with the streamline pattern in Fig.~\ref{fig:streamline}.
+ 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{CFXsetup.png}
+\caption{Velocity vector field on the impeller passage.}
+\label{fig:vectors}
+\end{figure}
+ 
+\section{Conclusion}
+ 
+The centrifugal pump impeller was simulated in ANSYS CFX using the SST turbulence model, with an inlet total pressure of 70~kPa and an outlet mass flow rate of 78.92~kg/s, corresponding to a volumetric flow rate of 285~m$^3$/h at an impeller speed of 1450~rpm. The solution converged well, with the RMS residuals of the turbulence quantities falling below $1\times10^{-3}$. Post-processing of the converged solution gave an inlet static pressure of 62842.9~Pa and an outlet static pressure of 314.56~kPa, corresponding to a computed head of 25.66~m at this operating point. The streamline and velocity-vector visualisations show a smooth, well-guided flow through the impeller passage, without evidence of significant separation.
+ 
+\end{document}
+ 
